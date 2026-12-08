@@ -62,6 +62,26 @@ class IrradianceTest extends TestCase
             ->add(Mass::fromKg(2));
     }
 
+    function testFromKJm2RoundsHalfToEven()
+    {
+        self::assertEquals(Irradiance::fromJcm2(0), Irradiance::fromkJm2(1));
+        self::assertEquals(Irradiance::fromJcm2(2), Irradiance::fromkJm2(15));
+        self::assertEquals(Irradiance::fromJcm2(2), Irradiance::fromkJm2(25));
+        self::assertEquals(Irradiance::fromJcm2(4), Irradiance::fromkJm2(35));
+    }
+
+    function testFromWhm2Rounds()
+    {
+        self::assertEquals(Irradiance::fromJcm2(0), Irradiance::fromWhm2(1));
+        self::assertEquals(Irradiance::fromJcm2(36), Irradiance::fromWhm2(100));
+    }
+
+    function testAsMJm2Rounds()
+    {
+        self::assertSame(2, Irradiance::fromJcm2(250)->asMJm2());
+        self::assertSame(4, Irradiance::fromJcm2(350)->asMJm2());
+    }
+
     function testMultiplyByFloat()
     {
         self::assertEquals(
