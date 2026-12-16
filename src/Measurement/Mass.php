@@ -44,25 +44,26 @@ class Mass extends Measurement
 
     public function format(int $precision = 2): FormattedMeasurement
     {
-        if ($this->gram >= 1E14) {
+        $magnitude = abs($this->gram);
+        if ($magnitude >= 1E14) {
             return new FormattedMeasurement(
                 round($this->asGt(), $precision),
                 'Gt'
             );
         }
-        if ($this->gram >= 1E11) {
+        if ($magnitude >= 1E11) {
             return new FormattedMeasurement(
                 round($this->asMt(), $precision),
                 'Mt'
             );
         }
-        if ($this->gram >= 1E7) {
+        if ($magnitude >= 1E7) {
             return new FormattedMeasurement(
                 round($this->asT(), $precision),
                 't'
             );
         }
-        if ($this->gram >= 1E4) {
+        if ($magnitude >= 1E4) {
             return new FormattedMeasurement(
                 round($this->asKg(), $precision),
                 'kg'

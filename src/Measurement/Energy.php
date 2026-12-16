@@ -64,25 +64,26 @@ class Energy extends Measurement
 
     public function format(int $precision = 2): FormattedMeasurement
     {
-        if ($this->wattHour >= 1E13) {
+        $magnitude = abs($this->wattHour);
+        if ($magnitude >= 1E13) {
             return new FormattedMeasurement(
                 round($this->asTwh(), $precision),
                 'TWh'
             );
         }
-        if ($this->wattHour >= 1E10) {
+        if ($magnitude >= 1E10) {
             return new FormattedMeasurement(
                 round($this->asGwh(), $precision),
                 'GWh'
             );
         }
-        if ($this->wattHour >= 1E7) {
+        if ($magnitude >= 1E7) {
             return new FormattedMeasurement(
                 round($this->asMwh(), $precision),
                 'MWh'
             );
         }
-        if ($this->wattHour >= 1E4) {
+        if ($magnitude >= 1E4) {
             return new FormattedMeasurement(
                 round($this->asKwh(), $precision),
                 'kWh'
