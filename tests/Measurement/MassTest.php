@@ -70,6 +70,26 @@ class MassTest extends TestCase
         $this->assertEquals($expectedString, $mass->__toString());
     }
 
+    public function formatsNegativeValuesDataProvider(): array
+    {
+        return [
+            [$kg = -0.9475, '-947.5 g'],
+            [$kg = -1111.1, '-1111.1 kg'],
+            [$kg = -55555.55555, '-55.56 t'],
+            [$kg = -5555555555, '-5.56 Mt'],
+            [$kg = -5555555555 * 1000, '-5.56 Gt'],
+        ];
+    }
+
+    /** @dataProvider formatsNegativeValuesDataProvider */
+    public function testItFormatsNegativeValuesToTheRightValueAndUnit(
+        $inputKg,
+        $expectedString
+    ) {
+        $mass = Mass::fromKg($inputKg);
+        $this->assertEquals($expectedString, $mass->__toString());
+    }
+
     public function testSettingPrecisionWorks()
     {
         $mass = Mass::fromKg(21234567.1234);

@@ -70,6 +70,26 @@ class EnergyTest extends TestCase
         $this->assertEquals($expectedString, $energy->__toString());
     }
 
+    public function formatsNegativeValuesDataProvider(): array
+    {
+        return [
+            [$kwh = -0.9475, '-947.5 Wh'],
+            [$kwh = -1111.1, '-1111.1 kWh'],
+            [$kwh = -54321, '-54.32 MWh'],
+            [$kwh = -10000000, '-10 GWh'],
+            [$kwh = -21234567895, '-21.23 TWh'],
+        ];
+    }
+
+    /** @dataProvider formatsNegativeValuesDataProvider */
+    public function testItFormatsNegativeValuesToTheRightValueAndUnit(
+        $inputKwh,
+        $expectedString
+    ) {
+        $energy = Energy::fromKwh($inputKwh);
+        $this->assertEquals($expectedString, $energy->__toString());
+    }
+
     public function testSettingPrecisionWorks()
     {
         $energy = Energy::fromKwh(21234567895);
